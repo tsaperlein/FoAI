@@ -1,0 +1,55 @@
+
+% !TeX root = ../report.tex
+
+\exercise{Adam Versus Plain Gradient Descent}\label{ex:7}
+
+\addvspace{8pt}
+{\centering
+  \begin{minipage}{\linewidth}
+    \plotfile{figures/q7.pdf}
+    \captionsetup{type=figure,skip=5pt}
+    \caption{Training MSE against epoch for SGD and Adam with different learning
+      rates ($H=20$, 20{,}000 epochs). Both axes are logarithmic.}
+    \label{fig:q7}
+  \end{minipage}\par
+}
+\addvspace{11pt}
+
+
+\begin{answer}{a}
+The first epochs at which training MSE falls below $0.2$ are shown below.
+
+\begin{center}
+\begin{tabular}{lcc}
+\hline
+Optimiser & Learning rate & First epoch \\
+\hline
+SGD  & $0.01$  & 10{,}334 \\
+SGD  & $0.1$   & 1{,}036 \\
+SGD  & $0.3$   & 2{,}278 \\
+SGD  & $1.0$   & Never \\
+Adam & $0.01$  & 253 \\
+Adam & $0.001$ & 2{,}168 \\
+\hline
+\end{tabular}
+\end{center}
+
+Adam reaches the threshold much faster than SGD at the same learning rate of
+$0.01$. SGD is more sensitive to its learning rate: increasing it to $0.1$
+reduces the training loss faster, while larger values can cause instability.
+Adam also reduces the training loss faster at $0.01$ than at $0.001$, but both
+learning rates work well without causing instability.
+\end{answer}
+
+\begin{answer}{b}
+At learning rate $1.0$, SGD's training MSE increases dramatically and remains
+high (approximately $4177$). The excessively large parameter updates overshoot
+good solutions, preventing the model from finding a good solution.
+\end{answer}
+
+\begin{answer}{c}
+After $20{,}000$ epochs, SGD at $0.01$ has higher training MSE than Adam
+($0.1233$ versus $0.0109$), but lower validation MSE ($0.1839$ versus $0.2902$).
+Slower optimisation may prevent the network from fitting training noise,
+reducing overfitting. This is similar to early stopping in Exercise 3.
+\end{answer}
