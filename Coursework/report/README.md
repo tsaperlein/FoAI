@@ -5,11 +5,11 @@ An editable answer template for University of Bristol SEMTM0051, *Underfitting, 
 ## Getting started
 
 1. Edit `\studentname` and `\studentnumber` near the top of `report.tex`. Check the unit's anonymous-marking rules and remove the name if required.
-2. Open `questions/question1.tex` for Exercise 1 (through `question8.tex` for Exercise 8). Replace each entire `\placeholder{Write answer here.}` command with your own answer, usually 2–5 sentences. Keep the `answer` environment and its letter.
-3. Export your own six-panel figure to `figures/exercise1-six-panel.pdf`; it replaces the missing-file box automatically. Replace the placeholder caption too.
+2. Open `questions/q1.tex` for Exercise 1 (through `q8.tex` for Exercise 8). Replace each entire `\placeholder{Write answer here.}` command with your own answer, usually 2–5 sentences. Keep the `answer` environment and its letter.
+3. Export your own six-panel figure to `figures/q1.pdf`; it replaces the missing-file box automatically. Replace the placeholder caption too.
 4. Compile and inspect the PDF. Continue one exercise at a time, and remove all placeholders before submission.
 
-Files: `report.tex` contains shared styling, the first-page heading and the ordered question imports; `questions/question1.tex` through `questions/question8.tex` contain the eight exercises, including their text, figures and tables; `figures/` holds externally generated plots; this `README.md` explains editing; `.gitignore` excludes the generated `report.pdf` and compilation products. `.gitkeep` preserves the initially empty figures directory. Figure PDFs remain trackable. The lecturer's files and existing exercises outside this directory are untouched and are not automatically imported.
+Files: `report.tex` contains shared styling, the first-page heading and the ordered question imports; `questions/q1.tex` through `questions/q8.tex` contain the eight exercises, including their text, figures and tables; `figures/` holds externally generated plots; this `README.md` explains editing; `.gitignore` excludes the generated `report.pdf` and compilation products. `.gitkeep` preserves the initially empty figures directory. Figure PDFs remain trackable. The lecturer's files and existing exercises outside this directory are untouched and are not automatically imported.
 
 The design uses A4, 11pt Helvetica body text, conventional mathematical fonts, 2.2 cm margins, compact headings, restrained blue accents and dark text suitable for grayscale printing. The heading sits on page one, with no cover or contents page. Captions are slightly smaller than body text; plot axes, legends and titles should remain approximately body-text size in the finished PDF.
 
@@ -19,23 +19,23 @@ The design uses A4, 11pt Helvetica body text, conventional mathematical fonts, 2
 report/
 ├── report.tex
 ├── questions/
-│   ├── question1.tex
-│   ├── question2.tex
-│   ├── question3.tex
-│   ├── question4.tex
-│   ├── question5.tex
-│   ├── question6.tex
-│   ├── question7.tex
-│   └── question8.tex
+│   ├── q1.tex
+│   ├── q2.tex
+│   ├── q3.tex
+│   ├── q4.tex
+│   ├── q5.tex
+│   ├── q6.tex
+│   ├── q7.tex
+│   └── q8.tex
 ├── figures/
 └── README.md
 ```
 
-Edit each exercise's answers, figures, captions and tables in its corresponding question file. Shared fonts, colours, packages and student details remain in `report.tex`. Each question is imported with `\input{questions/question1}` (and similarly for 2–8); `\input` allows the first seven exercises to flow naturally without forcing a page break per file.
+Edit each exercise's answers, figures, captions and tables in its corresponding question file. Shared fonts, colours, packages and student details remain in `report.tex`. Each question is imported with `\input{questions/q1}` (and similarly for 2–8); `\input` allows the first seven exercises to flow naturally without forcing a page break per file.
 
 The question files are document fragments: do not add `\documentclass`, `\begin{document}` or `\end{document}` to them. Always compile **`report.tex`**, even while editing a question. Each question starts with `% !TeX root = ../report.tex`, which tells supporting editors such as LaTeX Workshop to build the main report.
 
-Figure paths are still relative to `report/`, **not** `questions/`. For example, inside `questions/question1.tex`, use `\plotfile{figures/exercise1-six-panel.pdf}`, not `../figures/...`. Labels and references work across question files as part of the same report. Keep the imports in order to preserve exercise numbering. The Exercise 8 page break stays in `report.tex`; its page-budget label stays with the heading in `questions/question8.tex`.
+Figure paths are still relative to `report/`, **not** `questions/`. For example, inside `questions/q1.tex`, use `\plotfile{figures/q1.pdf}`, not `../figures/...`. Labels and references work across question files as part of the same report. Keep the imports in order to preserve exercise numbering. The Exercise 8 page break stays in `report.tex`; its page-budget label stays with the heading in `questions/q8.tex`.
 
 ## Compilation on macOS and viewing in VS Code
 
@@ -157,7 +157,7 @@ Widths and gaps must fit within `\linewidth`. Use `\cref{fig:pair}` for the whol
 
 ## Six-panel figures
 
-The simplest Exercise 1 option is one composite exported as `figures/exercise1-six-panel.pdf`, using the existing figure in the template. Panel letters embedded in that PDF are not separate LaTeX references. For individually referenceable panels, replace the existing figure with:
+The simplest Exercise 1 option is one composite exported as `figures/q1.pdf`, using the existing figure in the template. Panel letters embedded in that PDF are not separate LaTeX references. For individually referenceable panels, replace the existing figure with:
 
 ```latex
 \begin{figure}[htbp]
@@ -229,7 +229,7 @@ This pattern supports network size, weight decay, training/validation/test loss 
 ## Cross-references
 
 ```latex
-See \cref{ex:1} and \cref{fig:exercise1}.
+See \cref{ex:1} and \cref{fig:q1}.
 See Table~\ref{tab:weight-decay}.
 See Equation~\eqref{eq:sum}.
 ```

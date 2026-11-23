@@ -17,7 +17,8 @@
 \captionsetup{font=small,labelfont=bf,skip=8pt}
 \usepackage[section]{placeins}
 \usepackage{titlesec}
-\titleformat{\section}{\large\bfseries\color{accent}}{Exercise \thesection\ ---}{0.45em}{}
+\titleformat{\section}{\large\bfseries\color{charcoal}}
+  {\small\color{accent}Exercise \thesection}{0.9em}{}
 \titlespacing*{\section}{0pt}{14pt plus 2pt minus 1pt}{6pt}
 \titleformat{\subsection}{\normalsize\bfseries\color{charcoal}}{}{0pt}{}
 \titlespacing*{\subsection}{0pt}{12pt plus 2pt minus 1pt}{5pt}
@@ -29,10 +30,10 @@
 \crefname{subsection}{section}{sections}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\color{muted}SEMTM0051\quad Foundations of AI}
-\fancyhead[R]{\small\color{muted}Coursework report}
+\fancyhead[L]{\footnotesize\color{muted}SEMTM0051 Coursework Report}
 \fancyfoot[C]{\small\color{muted}\thepage\ / \pageref{LastPage}}
-\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{reportfirst}{\fancyhead{}}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{4pt plus 1pt minus 1pt}
 \setlength{\textfloatsep}{18pt plus 2pt minus 2pt}
@@ -92,25 +93,27 @@
 }
 
 \begin{document}
+\thispagestyle{reportfirst}
 \color{charcoal}
-{\small\bfseries University of Bristol}\par
-{\large\bfseries SEMTM0051 --- Foundations of AI}\par
-{\Large\bfseries\color{accent}Underfitting, Overfitting and Held-out Data}\par
-{\small\studentname\hfill Student number: \studentnumber}\par
-\vspace{2pt}\hrule height 0.4pt\vspace{3pt}
+{\small\color{muted}University of Bristol\hfill SEMTM0051 Foundations of AI\par}
+\vspace{3pt}
+{\LARGE\bfseries Underfitting, Overfitting and Held-out Data\par}
+{\small\color{muted}\studentname\hfill Student number: \studentnumber\par}
+\vspace{2pt}
+{\color{muted}\hrule height 0.3pt}
 
 % Replace placeholders with your own work. Most lettered answers: 2--5 sentences.
 % The first seven exercises, including this heading, must fit within six pages.
 % Edit answers, figures and tables in the corresponding question file.
-\input{questions/question1}
-\input{questions/question2}
-\input{questions/question3}
-\input{questions/question4}
-\input{questions/question5}
-\input{questions/question6}
-\input{questions/question7}
+\input{questions/q1}
+\input{questions/q2}
+\input{questions/q3}
+\input{questions/q4}
+\input{questions/q5}
+\input{questions/q6}
+\input{questions/q7}
 
 % Keep this boundary: flush all Exercises 1--7 floats before Exercise 8.
 \clearpage
-\input{questions/question8}
+\input{questions/q8}
 \end{document}
