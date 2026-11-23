@@ -1,0 +1,60 @@
+% !TeX root = ../report.tex
+% Edit this exercise here; compile report.tex to build the complete report.
+% Figure paths remain relative to report/, e.g. figures/my-plot.pdf.
+\exercise{Weight Decay}\label{ex:4}
+
+\noindent\begin{minipage}{\linewidth}
+  \centering
+  \captionsetup{type=table,skip=5pt}
+  \caption{Training and validation MSE for different weight decay values
+    ($\lambda$), using $H=20$ and 20,000 epochs.}
+  \label{tab:weight-decay}
+  \begin{tabular}{@{}rrr@{}}
+    \toprule
+    $\lambda$ & Training MSE & Validation MSE \\
+    \midrule
+    $0$       & 0.011 & 0.290 \\
+    $10^{-4}$ & 0.029 & 0.191 \\
+    $\mathbf{10^{-3}}$ & $\mathbf{0.086}$ & $\mathbf{0.153}$ \\
+    $10^{-2}$ & 0.637 & 0.932 \\
+    $10^{-1}$ & 0.671 & 0.908 \\
+    \bottomrule
+  \end{tabular}
+\end{minipage}\par
+\addvspace{9pt}
+
+The lowest validation MSE ($0.153$) occurs at $\lambda=10^{-3}$. The figure
+below compares this value with $\lambda=0$ and $\lambda=10^{-1}$.
+
+\addvspace{10pt}
+{\centering
+  \begin{minipage}{\linewidth}
+    \plotfile{figures/q4.pdf}
+    \captionsetup{type=figure,skip=5pt}
+    \caption{Fitted curves after 20,000 epochs with $H=20$. The orange curve
+      uses $\lambda=10^{-3}$, which gives the lowest validation MSE.}
+    \label{fig:q4}
+  \end{minipage}\par
+}
+\addvspace{13pt}
+
+\begin{answer}{a}
+For $\lambda=0$, the model overfits by following the training observations too
+closely, including their noise. This results in a low training MSE of $0.011$
+but a higher validation MSE of $0.290$.
+
+For large $\lambda$ values ($10^{-2}$ and $10^{-1}$), both losses become high,
+indicating underfitting. Strong weight decay restricts the model's ability to
+capture the underlying pattern, producing an almost flat curve at
+$\lambda=10^{-1}$.
+\end{answer}
+
+\begin{answer}{b}
+I would choose $\lambda=10^{-3}$, which achieves the lowest validation MSE of
+$0.153$. This is lower than the best results from Exercise 2 ($0.191$ for seed 0
+and $0.168$ for seed 1), and slightly lower than the $0.157$ obtained using
+early stopping in Exercise 3.
+
+However, the small difference from early stopping does not provide strong
+evidence of better generalisation.
+\end{answer}
