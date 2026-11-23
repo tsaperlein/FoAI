@@ -1,0 +1,116 @@
+{
+  "source": "Coursework/coursework.pdf",
+  "page_numbering": "1-based PDF pages",
+  "exercises": [
+    {
+      "exercise": 1,
+      "marks": 10,
+      "brief_pages": [
+        3
+      ],
+      "experiment": "All 120 points; H=0,1,2,5,20,100; include six fitted curves with parameter counts and training losses.",
+      "parts": {
+        "a": "Describe H=0 and H=1 and explain underfitting.",
+        "b": "Explain H=20 vs H=5 and why lower training error need not improve predictions.",
+        "c": "Explain the achievable-loss capacity argument, with optimisation and H=0 qualifications.",
+        "d": "Explain why training loss alone cannot select H."
+      }
+    },
+    {
+      "exercise": 2,
+      "marks": 15,
+      "brief_pages": [
+        4
+      ],
+      "experiment": "Fixed 30/30/60 split; H=0,1,2,3,5,10,20,50,100; 20000 epochs; both MSE curves on log H axis; put H=0 at 0.5 or report separately; repeat initialisation seed 1.",
+      "parts": {
+        "a": "Explain training/validation curves via under/overfitting.",
+        "b": "Choose H from validation and discuss ambiguity.",
+        "c": "Explain the expected noise floor and give a rough, qualified estimate.",
+        "d": "Change fit.train seed to 1 only, preserve split, compare curve and chosen H, discuss limited precision."
+      }
+    },
+    {
+      "exercise": 3,
+      "marks": 10,
+      "brief_pages": [
+        5
+      ],
+      "experiment": "H=20; 20000 epochs; train and validation history on log\u2013log axes; early-stopped and final fitted curves.",
+      "parts": {
+        "a": "Describe both curves; locate approximate validation minimum; report train/validation losses there and at 20000 epochs.",
+        "b": "Explain early stopping and compare to smaller H.",
+        "c": "Compare final and retrained early-stopped curves on training data using the selected epoch."
+      }
+    },
+    {
+      "exercise": 4,
+      "marks": 10,
+      "brief_pages": [
+        5
+      ],
+      "experiment": "H=20; 20000 epochs; lambda=0,1e-4,1e-3,1e-2,1e-1; table of train/validation MSE; curves for 0,best,0.1.",
+      "parts": {
+        "a": "Explain both ends of the lambda table in terms of under/overfitting.",
+        "b": "Choose lambda by validation and compare with best Q2 and Q3 validation results."
+      }
+    },
+    {
+      "exercise": 5,
+      "marks": 10,
+      "brief_pages": [
+        6
+      ],
+      "experiment": "Freeze final choice using validation only; train on training set, evaluate test once without subsequent tuning.",
+      "parts": {
+        "a": "Justify final H/lambda/epochs from Q2\u20134; report train/validation/test MSE, state whether observed test loss exceeds validation loss, and explain expected selection bias.",
+        "b": "Explain why choosing further lambda values after seeing test loss invalidates the estimate.",
+        "c": "Explain why a single held-out set used for both selection and reporting gives optimistic error."
+      }
+    },
+    {
+      "exercise": 6,
+      "marks": 15,
+      "brief_pages": [
+        6
+      ],
+      "experiment": "10000 fresh points with np.random.default_rng(123); true generator may now be inspected; no retuning on diagnostics.",
+      "parts": {
+        "a": "Evaluate frozen final model on 10000 fresh points; compare Q5 validation/test estimates and say which is closer.",
+        "b": "Evaluate true function on fresh noisy points; compare with sigma squared and earlier Q2(c) estimate.",
+        "c": "Evaluate Q3 H=20/lambda=0/20000 model on fresh points; compare validation/test error and localise large errors using Q3(c).",
+        "d": "Explain what can/cannot be concluded from train/validation/test losses for real data, in 2\u20133 sentences."
+      }
+    },
+    {
+      "exercise": 7,
+      "marks": 10,
+      "brief_pages": [
+        7
+      ],
+      "experiment": "H=20; 20000 epochs; SGD lr=0.01,0.1,0.3,1.0 and Adam lr=0.01,0.001; six training histories on log\u2013log axes.",
+      "parts": {
+        "a": "Report first epoch with training loss strictly below 0.2 for all six runs, or never; compare sensitivity and speed.",
+        "b": "Describe and explain observed SGD behaviour at learning rate 1.0.",
+        "c": "Explain how slow SGD at 0.01 can resemble early stopping; verify the observed train/validation comparison."
+      }
+    },
+    {
+      "exercise": 8,
+      "marks": 20,
+      "brief_pages": [
+        8,
+        9
+      ],
+      "experiment": "Original question in one sentence; motivation, modifications, controlled experiment, measured results, interpretation and conclusion; preserve test-set integrity.",
+      "parts": {}
+    }
+  ],
+  "global_checks": [
+    "Brief pp.4,9: train only on 30 training points after Q1; retain 30 validation and 60 test points for baseline exercises.",
+    "Brief pp.5\u20136: validation selects H/epochs/lambda; test assesses frozen final choice. Q6(c) explicitly requests an additional diagnostic comparison, not retuning.",
+    "Brief p.8: Q1\u20137 <=6 pages including figures; Q8 <=3 additional pages; total <=9. Q8 also says <=2 pages write-up plus figures; preserve both constraints.",
+    "Brief pp.8\u20139: separate single .py or notebook must reproduce figures from data.csv; answers numbered and explanatory, generally 2\u20135 sentences.",
+    "Brief pp.8\u20139: readable figures/axes at body font size; no cramped formatting; originality and sound design matter in Q8."
+  ]
+}
