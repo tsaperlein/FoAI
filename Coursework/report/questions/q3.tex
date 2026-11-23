@@ -1,0 +1,56 @@
+% !TeX root = ../report.tex
+% Edit this exercise here; compile report.tex to build the complete report.
+% Figure paths remain relative to report/, e.g. figures/my-plot.pdf.
+\exercise{Early Stopping}\label{ex:3}
+
+\addvspace{8pt}
+{\centering
+  \begin{minipage}{\linewidth}
+    \centering
+    \plotfile[0.80\linewidth]{figures/q3.pdf}
+    \captionsetup{type=figure,skip=5pt}
+    \caption{MSE over 20,000 epochs for $H=20$, measured before each update for
+      training and after each update for validation.}
+    \label{fig:q3}
+  \end{minipage}\par
+}
+\addvspace{11pt}
+
+\begin{answer}{a}
+In Figure~\ref{fig:q3}, the training MSE generally decreases, while the
+validation MSE initially fluctuates, then decreases before increasing again. The
+minimum validation MSE occurs after 1,003 epochs. At that checkpoint, the
+training and validation MSEs are $0.048$ and $0.157$. After 20,000 epochs, they
+are $0.011$ and $0.290$ respectively.
+\end{answer}
+
+\begin{answer}{b}
+Early stopping helps control overfitting by stopping training when the
+validation loss is lowest, before the network starts fitting too much noise in
+the training data. It is similar to choosing a smaller $H$, since both methods
+limit how much the model fits the training observations. However, a smaller $H$
+reduces the network's capacity, while early stopping limits how long the network
+is trained.
+\end{answer}
+
+\addvspace{8pt}
+{\centering
+  \begin{minipage}{\linewidth}
+    \centering
+    \plotfile[0.80\linewidth]{figures/q3c.pdf}
+    \captionsetup{type=figure,skip=5pt}
+    \caption{Training observations and fitted curves at 1,003 and 20,000 epochs
+      for $H=20$.}
+    \label{fig:q3c}
+  \end{minipage}\par
+}
+\addvspace{11pt}
+
+\begin{answer}{c}
+In Figure~\ref{fig:q3c}, the early-stopped curve is smoother and follows the
+general pattern of the data without unnecessary oscillations. In contrast, the
+model trained for 20,000 epochs follows the training observations more closely,
+including some of their noise, resulting in a more irregular curve. This
+indicates overfitting, while the early-stopped model is expected to make better
+predictions on unseen data, as supported by its lower validation MSE.
+\end{answer}
