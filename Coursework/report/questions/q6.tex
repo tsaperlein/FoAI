@@ -1,0 +1,44 @@
+% !TeX root = ../report.tex
+% Edit this exercise here; compile report.tex to build the complete report.
+% Figure paths remain relative to report/, e.g. figures/my-plot.pdf.
+\exercise{What the Estimates Are Estimating}\label{ex:6}
+
+
+\begin{answer}{a}
+The estimated true error is $0.1317$. The validation MSE ($0.153$) is closer to
+this value, with a difference of $0.0213$, compared with $0.0283$ for the test
+MSE ($0.160$). However, the validation loss being closer in this experiment does
+not mean it is generally more reliable than the independent test loss.
+\end{answer}
+
+\begin{answer}{b}
+The MSE of the true function is $0.0901$, very close to the expected noise
+variance $\sigma^2=0.09$. This is because the true function only makes errors
+due to the random noise in the observations.
+
+Our estimate of $\sigma^2 \approx 0.2$ from Exercise 2(c) was too high, partly
+because the validation loss also includes model error and variation from the
+limited validation sample.
+\end{answer}
+
+\begin{answer}{c}
+For the network with $H=20$, $\lambda=0$ and 20{,}000 epochs, the fresh-data MSE
+is $0.2298$, compared with $0.2902$ on the validation set and $0.2558$ on the
+test set. The test MSE is closer to the fresh-data MSE (difference $0.0260$)
+than the validation MSE (difference $0.0604$).
+
+In the fitted-curve comparison from Exercise 3(c), the fully trained network
+shows unnecessary oscillations, particularly around $x\in[-0.5,0]$, $[0.3,0.7]$
+and $[1,1.5]$, as well as a sharp rise near $x=2$. These changes suggest that
+the network fits individual noisy training observations too closely, rather than
+only the underlying pattern, which can lead to larger errors on new data.
+\end{answer}
+
+\begin{answer}{d}
+In a real problem, we can use training, validation and test losses to identify
+possible underfitting or overfitting and estimate performance on unseen data.
+However, we cannot know the exact true error or noise floor without knowing the
+underlying function and noise process. The test loss is only an estimate of the
+model's actual performance.
+\end{answer}
+
