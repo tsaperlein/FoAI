@@ -1,0 +1,59 @@
+% !TeX root = ../report.tex
+% Edit this exercise here; compile report.tex to build the complete report.
+% Figure paths remain relative to report/, e.g. figures/my-plot.pdf.
+\exercise{Fitting All the Data}\label{ex:1}
+
+\addvspace{8pt}
+{\centering
+  \begin{minipage}{\linewidth}
+    \plotfile{figures/q1.pdf}
+    \captionsetup{type=figure}
+    \caption{Fitted curves of neural networks with $H \in \{0,1,2,5,20,100\}$
+      hidden units, trained on all 120 data points. Each subplot shows the
+      observed data, the fitted curve, the number of trainable parameters, and
+      the final training mean squared error (MSE).}
+    \label{fig:q1}
+  \end{minipage}\par
+}
+\addvspace{11pt}
+
+\begin{answer}{a}
+  The $H=0$ fit in Figure~\ref{fig:q1} is a straight line that fails to capture
+  the nonlinear pattern in the data, resulting in a high training MSE of
+  $0.714$.
+
+  For $H=1$, the curve follows the data more closely initially but flattens
+  after approximately $x=-1$, failing to capture the remaining variations due to
+  the limited flexibility of a single sigmoid neuron.
+
+  Although the MSE decreases to $0.493$, both models exhibit
+  \textbf{underfitting} because their capacity is insufficient to represent the
+  underlying pattern.
+\end{answer}
+
+\begin{answer}{b}
+  In Figure~\ref{fig:q1}, the $H=20$ curve follows the training observations
+  more closely than for $H=5$, reducing the training MSE from $0.097$ to
+  $0.075$. However, the curve exhibits unnecessary oscillations, particularly
+  around $x=0$ to $x=0.8$, suggesting that the network is fitting noise rather
+  than just the underlying pattern. This indicates \textbf{overfitting}, which
+  can lead to poor predictions on unseen data despite the lower training loss.
+\end{answer}
+
+\begin{answer}{c}
+  For $H\geq1$, a wider network can reproduce a narrower one by setting the
+  additional units' output weights to zero. The $H=0$ affine model can also be
+  approximated arbitrarily closely over the finite input range by a sigmoid unit. Therefore, the best possible training loss cannot increase as $H$ increases.
+
+  However, the fitted $H=100$ network has a higher MSE ($0.091$) than $H=20$
+  ($0.075$), since the optimiser is not guaranteed to find the best possible
+  parameters.
+\end{answer}
+
+\begin{answer}{d}
+  Training loss alone is insufficient to determine the best network, as it does
+  not measure performance on unseen data. Although $H=20$ achieves the lowest
+  training MSE of $0.075$, it shows signs of overfitting, as discussed in (b).
+  Therefore, we need to evaluate the networks on unseen data to determine which
+  one generalises best.
+\end{answer}
