@@ -1,0 +1,54 @@
+% !TeX root = ../report.tex
+% Edit this exercise here; compile report.tex to build the complete report.
+% Figure paths remain relative to report/, e.g. figures/my-plot.pdf.
+\exercise{Choosing Capacity with a Validation Set}\label{ex:2}
+
+\addvspace{8pt}
+{\centering
+  \begin{minipage}{\linewidth}
+    \plotfile{figures/q2.pdf}
+    \captionsetup{type=figure}
+    \caption{Training and validation MSE versus network capacity with split seed
+      $0$ and initialisation seeds $0$ (dotted) and $1$ (solid).}
+    \label{fig:q2}
+  \end{minipage}\par
+}
+\addvspace{11pt}
+
+\begin{answer}{a}
+In Figure~\ref{fig:q2}, for seed $0$, the training MSE generally decreases as
+$H$ increases, while the validation MSE initially decreases, reaches its minimum
+at $H=3$, and then increases or fluctuates. For small values of $H$,
+particularly $H=0$ and $H=1$, both losses are high, indicating underfitting due
+to insufficient model capacity. For larger values, especially $H=10$, the very
+low training loss and considerably higher validation loss indicate overfitting,
+as the network starts fitting noise in the training data.
+
+On the horizontal axis, the $H=0$ model is plotted at $0.5$ because $\log(0)$ is
+undefined, so zero cannot appear on a logarithmic axis. The tick is labelled $0$
+to indicate the actual number of hidden units; $0.5$ is only a display position
+and does not change the model or its MSE values.
+\end{answer}
+
+\begin{answer}{b}
+I would choose $H=3$ for seed 0, as it achieves the lowest validation MSE of
+$0.191$. However, the choice is not entirely clear-cut, since $H=5$ also
+performs reasonably well with a validation MSE of $0.232$, and the difference is
+relatively small given the limited validation data.
+\end{answer}
+
+\begin{answer}{c}
+The noise variance $\sigma^2$ is a lower bound on expected MSE on fresh data
+because the noise in new observations is unpredictable. The minimum validation
+MSE of $0.191$ at $H=3$ suggests a rough estimate of $\sigma^2 \approx 0.2$.
+Model error and sampling variability make this estimate imprecise, and choosing
+the lowest validation score favours models that scored well by chance.
+\end{answer}
+
+\begin{answer}{d}
+With the data split fixed, changing the initialisation seed from $0$ to $1$
+lowered validation MSE at $H=10$ from $0.600$ to $0.304$ and raised it at $H=20$
+from $0.290$ to $0.702$. The lowest validation MSE shifted from $H=3$ ($0.191$)
+to $H=5$ ($0.168$). With just 30 validation points, I would not treat either
+width as a clear winner.
+\end{answer}
