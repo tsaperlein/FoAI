@@ -1,0 +1,117 @@
+% !TeX root = ../report.tex
+% Exercise 8: Your Own Investigation
+% Maximum three pages, including figures.
+
+\exercise{Your Own Investigation}\label{ex:8}
+\label{budget:exercise-eight}
+
+\subsection*{Research Question}
+
+\noindent\fbox{%
+    \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%
+        Does removing training observations from one continuous region lead to
+        higher validation error than removing the same number of observations
+        spread across the input range?
+    }%
+}
+
+\par\medskip
+
+
+\subsection*{Motivation}
+I wanted to investigate whether removing six nearby training observations is
+more harmful than removing six observations spread across the input range. I
+expected the central gap to cause larger errors because the network would have
+no training examples in that region.
+
+
+\subsection*{Experimental Design and Modifications}
+
+I used the original split of 30 training, 30 validation and 60 test
+observations. Two modified training sets were created, each containing 24
+observations. For Model A, I removed the six training points closest to $x=0$,
+creating a central gap. For Model B, I sorted the points by $x$ and removed
+every fifth observation, distributing the removals across the input range. The
+original 30-point model was kept as a baseline.
+
+All models used $H=20$, Adam with learning rate $0.01$, weight decay
+$\lambda=10^{-3}$, 20{,}000 epochs and the same initialisation seed. Each model
+was trained only on its own training set and evaluated using the same unchanged
+validation set. I also calculated validation MSE within the central gap. The
+test set was reserved for the final evaluation.
+
+
+\subsection*{Results}
+
+The training and validation MSE values for the three models are shown below.
+
+\par\smallskip
+\noindent
+\begin{minipage}{\linewidth}
+    \centering
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabular}{lcccc}
+        \hline
+        Model & Points & Train MSE & Val MSE & Gap MSE \\
+        \hline
+        Original & 30 & 0.0857 & 0.1533 & -- \\
+        A: Central gap & 24 & 0.0769 & 0.1847 & 0.2002 \\
+        B: Distributed & 24 & 0.0929 & 0.1889 & 0.3767 \\
+        \hline
+    \end{tabular}
+\end{minipage}
+
+\par\vspace{1\baselineskip}
+
+\noindent
+\begin{minipage}{\linewidth}
+    \centering
+    \captionsetup{type=figure,skip=6pt}
+    \plotfile{figures/q8.pdf}
+    \caption{Fitted curves after removing six training observations near the
+      centre (A) or across the input range (B). The dashed curve shows the
+      original 30-point model, while crosses indicate removed observations. The
+      shaded interval represents Model A's central gap, shown in both panels for
+      comparison.}
+    \label{fig:q8}
+\end{minipage}
+
+\par\vspace{0.5\baselineskip}
+
+\noindent
+As shown in Figure~\ref{fig:q8}, Model A achieves a slightly lower overall
+validation MSE than Model B ($0.1847$ versus $0.1889$), although the difference
+is small. Both models have higher validation errors than the original 30-point
+model.
+
+Within the central gap, Model A also achieves a lower validation MSE ($0.2002$
+versus $0.3767$). However, this comparison is based on only three validation
+observations, so it is not sufficient to conclude that Model A generally
+performs better in this region.
+
+Based on its slightly lower validation MSE, Model A was selected over Model B
+for final evaluation. It achieved a test MSE of $0.1490$.
+
+
+\subsection*{Discussion and Conclusion}
+
+The fitted curves show that Model A differs most noticeably from the original
+model around the missing central region. However, the surrounding training
+points may still provide enough information for the network to estimate the
+pattern in that area. Removing distributed observations also changes the fitted
+curve in other regions.
+
+Although Model A has the lowest training MSE, the training losses are measured
+on different subsets and are not directly comparable. Both modified models have
+higher validation errors than the original model, indicating worse performance
+on the validation set after removing observations.
+
+Model A's test MSE ($0.1490$) is lower than its validation MSE ($0.1847$),
+illustrating that validation loss is only an estimate of performance on unseen
+data.
+
+Contrary to the initial expectation, removing a continuous region did not produce a higher validation error than distributed removal. However, the
+difference is small, the regional comparison uses only three validation points,
+and the experiment uses a single data split and seed. Therefore, I cannot
+conclude that either removal strategy is generally better.
+
