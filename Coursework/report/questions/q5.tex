@@ -1,0 +1,49 @@
+% !TeX root = ../report.tex
+% Edit this exercise here; compile report.tex to build the complete report.
+% Figure paths remain relative to report/, e.g. figures/my-plot.pdf.
+\begin{samepage}
+\exercise{The Test Set}\label{ex:5}
+
+I chose the final model with $H=20$, $\lambda=10^{-3}$ and 20{,}000 epochs,
+since it achieved the lowest validation MSE of $0.153$ in Exercise 4. This was
+lower than the best result from Exercise 2 ($0.168$) and the $0.157$ obtained
+using early stopping in Exercise 3.
+\par
+\end{samepage}
+
+The table below shows the final model's MSE on the training, validation and test
+sets.
+
+\medskip
+{\centering
+  \begin{tabular}{@{}rrr@{}}
+    \toprule
+    Training MSE & Validation MSE & Test MSE \\
+    \midrule
+    0.086 & 0.153 & 0.160 \\
+    \bottomrule
+  \end{tabular}\par
+}
+
+\begin{answer}{a}
+The test MSE ($0.160$) is slightly higher than the validation MSE ($0.153$), by
+$0.007$. This is expected on average because we selected the model with the
+lowest validation loss, which may have benefited from these particular
+validation observations. Therefore, its validation loss tends to underestimate
+the error on new data, although the test loss can sometimes be lower.
+\end{answer}
+
+\begin{answer}{b}
+If we tried more values of $\lambda$ after seeing the test loss and selected the
+model with the lowest test MSE, we would be using the test set for model
+selection. This could lead to overfitting to the test set, making the reported
+test MSE too low and no longer an independent estimate of performance.
+\end{answer}
+
+\begin{answer}{c}
+We use separate validation and test sets because the validation set helps us
+choose the best model, while the test set evaluates its performance on unseen
+data. If we used the same set for both purposes, the reported MSE would tend to
+be too low, making the model appear better at predicting new data than it
+actually is.
+\end{answer}
