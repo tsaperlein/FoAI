@@ -87,8 +87,8 @@ def train(x, y, hidden, epochs=2000, lr=0.01, weight_decay=0.0,
     """Train a network on (x, y) with full-batch Adam.
 
     Returns (net, history), where history is a dict with keys 'train' and,
-    if a validation set was given, 'val'; each is a list with the mean
-    squared error after every epoch.
+    if a validation set was given, 'val'. Training MSE is measured before
+    each epoch's update and validation MSE after it.
     """
     torch.manual_seed(seed)
     net = make_net(hidden)
